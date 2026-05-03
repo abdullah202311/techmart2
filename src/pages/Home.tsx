@@ -118,7 +118,10 @@ export const Home = () => {
 
       {/* Features Bar */}
       <section className="py-10 border-b border-slate-100 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-4xl font-bold text-slate-900">Our Services</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {features.map((f, i) =>
             <div
@@ -127,8 +130,8 @@ export const Home = () => {
               
                 <div className="text-blue-600">{f.icon}</div>
                 <div>
-                  <h3 className="font-semibold text-slate-900">{f.title}</h3>
-                  <p className="text-sm text-slate-500">{f.desc}</p>
+                  <h3 className="font-semibold text-slate-900 text-lg">{f.title}</h3>
+                  <p className="text-base text-slate-500">{f.desc}</p>
                 </div>
               </div>
             )}
@@ -138,12 +141,12 @@ export const Home = () => {
 
       {/* Shop by Category */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-2">
+            <h2 className="text-5xl font-bold text-slate-900 mb-2">
               Shop by Category
             </h2>
-            <p className="text-slate-500">
+            <p className="text-lg text-slate-500">
               Browse our complete range of mobile products and accessories.
             </p>
           </div>
@@ -170,10 +173,10 @@ export const Home = () => {
                   <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     {iconMap[cat.icon]}
                   </div>
-                  <h3 className="font-semibold text-slate-900 text-sm text-center">
+                  <h3 className="font-semibold text-slate-900 text-base text-center">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-sm text-slate-400 mt-1">
                     {cat.subcategories.length} subcategories
                   </p>
                 </Link>
@@ -185,13 +188,13 @@ export const Home = () => {
 
       {/* New Arrivals */}
       <section className="py-20 bg-slate-50 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-end mb-10">
             <div>
               <span className="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-3 uppercase tracking-wider">
                 Just In
               </span>
-              <h2 className="text-3xl font-bold text-slate-900">
+              <h2 className="text-5xl font-bold text-slate-900">
                 New Arrivals
               </h2>
             </div>

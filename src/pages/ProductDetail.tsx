@@ -102,9 +102,9 @@ export const ProductDetail = () => {
       }}
       className="min-h-screen bg-white py-8">
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
-        <nav className="flex items-center text-sm text-slate-500 mb-8 flex-wrap gap-y-1">
+        <nav className="flex items-center text-base text-slate-500 mb-8 flex-wrap gap-y-1">
           <Link to="/" className="hover:text-blue-600 transition-colors">
             Home
           </Link>
@@ -160,29 +160,29 @@ export const ProductDetail = () => {
           <div className="flex flex-col">
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-sm font-bold text-blue-600 uppercase tracking-wider">
+                <span className="text-base font-bold text-blue-600 uppercase tracking-wider">
                   {product.brand}
                 </span>
                 <span className="text-slate-300">·</span>
                 <Link
                   to={`/shop?category=${product.category}`}
-                  className="text-sm text-slate-500 hover:text-blue-600 transition-colors">
+                  className="text-base text-slate-500 hover:text-blue-600 transition-colors">
                   
                   {categoryName}
                 </Link>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+              <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-4">
                 {product.name}
               </h1>
 
               <div className="flex items-center gap-4 mb-4">
                 <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded">
                   <Star className="fill-yellow-400 text-yellow-400" size={16} />
-                  <span className="text-sm font-bold text-yellow-700">
+                  <span className="text-base font-bold text-yellow-700">
                     {product.rating}
                   </span>
                 </div>
-                <span className="text-sm text-green-600 font-medium">
+                <span className="text-base text-green-600 font-medium">
                   In Stock
                 </span>
               </div>
@@ -190,13 +190,13 @@ export const ProductDetail = () => {
               <div className="flex items-end gap-3">
                 {product.isOnSale && product.originalPrice ?
                 <>
-                    <span className="text-4xl font-bold text-red-600">
+                    <span className="text-5xl font-bold text-red-600">
                       ${product.price}
                     </span>
-                    <span className="text-xl text-slate-400 line-through mb-1">
+                    <span className="text-2xl text-slate-400 line-through mb-1">
                       ${product.originalPrice}
                     </span>
-                    <span className="text-sm font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded mb-1">
+                    <span className="text-base font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded mb-1">
                       Save ${product.originalPrice - product.price}
                     </span>
                   </> :

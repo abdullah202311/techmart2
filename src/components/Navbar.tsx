@@ -64,7 +64,7 @@ export const Navbar = () => {
             
             <Smartphone className="text-blue-500" size={32} />
             <span>
-              Mobi<span className="text-blue-500">Shop</span>
+              Tech<span className="text-blue-500">mart</span>
             </span>
           </Link>
 

@@ -348,12 +348,12 @@ export const Shop = () => {
       }}
       className="min-h-screen bg-slate-50 py-8">
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">{pageTitle}</h1>
-            <p className="text-slate-500 mt-1">
+            <h1 className="text-5xl font-bold text-slate-900">{pageTitle}</h1>
+            <p className="text-lg text-slate-500 mt-1">
               {filteredProducts.length} product
               {filteredProducts.length !== 1 ? 's' : ''} found
             </p>
