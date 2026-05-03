@@ -13,7 +13,9 @@ import {
   Headphones,
   Tablet,
   Wrench,
-  Aperture } from
+  Aperture,
+  BadgeCheck,
+  CheckCircle2 } from
 'lucide-react';
 import { HeroBanner } from '../components/HeroBanner';
 import { ProductCard } from '../components/ProductCard';
@@ -68,7 +70,23 @@ export const Home = () => {
     icon: <Clock size={32} />,
     title: '24/7 Support',
     desc: 'Dedicated support team'
-  }];
+  },
+  {
+    icon: <BadgeCheck size={32} />,
+    title: 'Expert Support',
+    desc: 'Professional guidance to help you choose the right product'
+  },
+  {
+    icon: <CheckCircle2 size={32} />,
+    title: 'Quality Assurance',
+    desc: 'Each device undergoes rigorous testing to meet high standards'
+  },
+   {
+    icon: <BadgeCheck size={32} />,
+    title: 'Genuine Products',
+    desc: '100% authentic Apple products with authenticity guarantee'
+  }
+];
 
   const brands = [
   {
@@ -117,23 +135,28 @@ export const Home = () => {
       <HeroBanner />
 
       {/* Features Bar */}
-      <section className="py-10 border-b border-slate-100 bg-slate-50">
+      <section className="py-16 border-b border-slate-100 bg-slate-50">
         <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
+          <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-slate-900">Our Services</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
             {features.map((f, i) =>
-            <div
+            <motion.div
               key={i}
-              className="flex items-center gap-4 justify-center md:justify-start p-3">
+              whileHover={{
+                scale: 1.05,
+                y: -8
+              }}
+              transition={{
+                duration: 0.3
+              }}
+              className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition-shadow flex flex-col items-center justify-center text-center h-full">
               
-                <div className="text-blue-600">{f.icon}</div>
-                <div>
-                  <h3 className="font-semibold text-slate-900 text-lg">{f.title}</h3>
-                  <p className="text-base text-slate-500">{f.desc}</p>
-                </div>
-              </div>
+                <div className="text-blue-600 mb-3">{f.icon}</div>
+                <h3 className="font-semibold text-slate-900 text-lg mb-2">{f.title}</h3>
+                <p className="text-base text-slate-600">{f.desc}</p>
+              </motion.div>
             )}
           </div>
         </div>
