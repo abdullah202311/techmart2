@@ -56,13 +56,13 @@ export const Navbar = () => {
   return (
     <nav className="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-24">
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 text-xl font-bold tracking-tight shrink-0">
+            className="flex items-center gap-2 text-2xl font-bold tracking-tight shrink-0">
             
-            <Smartphone className="text-blue-500" size={28} />
+            <Smartphone className="text-blue-500" size={32} />
             <span>
               Mobi<span className="text-blue-500">Shop</span>
             </span>
@@ -72,7 +72,7 @@ export const Navbar = () => {
           <div className="hidden lg:flex items-center space-x-6">
             <Link
               to="/"
-              className={`text-sm font-medium transition-colors hover:text-blue-400 ${isActive('/') ? 'text-blue-500' : 'text-slate-300'}`}>
+              className={`text-base font-medium transition-colors hover:text-blue-400 ${isActive('/') ? 'text-blue-500' : 'text-slate-300'}`}>
               
               Home
             </Link>
@@ -81,7 +81,7 @@ export const Navbar = () => {
             <div ref={dropdownRef} className="relative">
               <button
                 onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                className={`flex items-center gap-1 text-sm font-medium transition-colors hover:text-blue-400 ${isCategoryOpen ? 'text-blue-500' : 'text-slate-300'}`}>
+                className={`flex items-center gap-1 text-base font-medium transition-colors hover:text-blue-400 ${isCategoryOpen ? 'text-blue-500' : 'text-slate-300'}`}>
                 
                 Categories{' '}
                 <ChevronDown
@@ -115,7 +115,7 @@ export const Navbar = () => {
                     <div key={cat.slug} className="p-4">
                           <Link
                         to={`/shop?category=${cat.slug}`}
-                        className="flex items-center gap-2 text-slate-900 font-semibold text-sm mb-2 hover:text-blue-600 transition-colors">
+                        className="flex items-center gap-2 text-slate-900 font-semibold text-base mb-2 hover:text-blue-600 transition-colors">
                         
                             <span className="text-blue-600">
                               {iconMap[cat.icon]}
@@ -127,7 +127,7 @@ export const Navbar = () => {
                         <Link
                           key={sub.slug}
                           to={`/shop?category=${cat.slug}&subcategory=${sub.slug}`}
-                          className="block text-sm text-slate-500 hover:text-blue-600 transition-colors py-0.5">
+                          className="block text-base text-slate-500 hover:text-blue-600 transition-colors py-0.5">
                           
                                 {sub.name}
                               </Link>
@@ -139,7 +139,7 @@ export const Navbar = () => {
                     <div className="bg-slate-50 px-4 py-3 border-t border-slate-100">
                       <Link
                       to="/shop"
-                      className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+                      className="text-base font-medium text-blue-600 hover:text-blue-700 transition-colors">
                       
                         View All Products →
                       </Link>
@@ -151,19 +151,19 @@ export const Navbar = () => {
 
             <Link
               to="/shop?filter=new"
-              className={`text-sm font-medium transition-colors hover:text-blue-400 text-slate-300`}>
+              className={`text-base font-medium transition-colors hover:text-blue-400 text-slate-300`}>
               
               New Arrivals
             </Link>
             <Link
               to="/shop?filter=deals"
-              className={`text-sm font-medium transition-colors hover:text-blue-400 text-slate-300`}>
+              className={`text-base font-medium transition-colors hover:text-blue-400 text-slate-300`}>
               
               Hot Deals
             </Link>
             <Link
               to="/shop"
-              className={`text-sm font-medium transition-colors hover:text-blue-400 ${isActive('/shop') ? 'text-blue-500' : 'text-slate-300'}`}>
+              className={`text-base font-medium transition-colors hover:text-blue-400 ${isActive('/shop') ? 'text-blue-500' : 'text-slate-300'}`}>
               
               All Products
             </Link>
@@ -222,25 +222,25 @@ export const Navbar = () => {
             <div className="px-4 pt-2 pb-4 max-h-[70vh] overflow-y-auto">
               <Link
               to="/"
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+              className="block px-3 py-2.5 rounded-md text-lg font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
               
                 Home
               </Link>
               <Link
               to="/shop?filter=new"
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+              className="block px-3 py-2.5 rounded-md text-lg font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
               
                 New Arrivals
               </Link>
               <Link
               to="/shop?filter=deals"
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+              className="block px-3 py-2.5 rounded-md text-lg font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
               
                 Hot Deals
               </Link>
 
               <div className="mt-2 border-t border-slate-700 pt-2">
-                <p className="px-3 py-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <p className="px-3 py-2 text-sm font-bold text-slate-500 uppercase tracking-wider">
                   Categories
                 </p>
                 {categories.map((cat) =>
@@ -251,7 +251,7 @@ export const Navbar = () => {
                     expandedMobileCategory === cat.slug ? null : cat.slug
                   )
                   }
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-md text-lg font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
                   
                       <span className="flex items-center gap-2">
                         <span className="text-blue-500">
@@ -290,7 +290,7 @@ export const Navbar = () => {
               <div className="mt-2 border-t border-slate-700 pt-2">
                 <Link
                 to="/shop"
-                className="block px-3 py-2.5 rounded-md text-base font-medium text-blue-400 hover:bg-slate-700">
+                className="block px-3 py-2.5 rounded-md text-lg font-medium text-blue-400 hover:bg-slate-700">
                 
                   View All Products
                 </Link>
