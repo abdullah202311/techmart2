@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, ShoppingCart } from 'lucide-react';
 import { Product } from '../utils/api';
+import { formatCurrency } from '../utils/currency';
 import { motion } from 'framer-motion';
 interface ProductCardProps {
   product: Product;
@@ -82,11 +83,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             {product.isOnSale && product.originalPrice ?
             <>
                 <span className="text-sm text-slate-400 line-through font-medium">
-                  ${product.originalPrice}
+                  {formatCurrency(product.originalPrice)}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl font-black text-red-600">
-                    ${product.price}
+                    {formatCurrency(product.price)}
                   </span>
                   <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">
                     SAVE {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
@@ -95,7 +96,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               </> :
 
             <span className="text-2xl font-black text-slate-900">
-                ${product.price}
+                {formatCurrency(product.price)}
               </span>
             }
           </div>

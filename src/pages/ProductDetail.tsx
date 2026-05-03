@@ -14,6 +14,7 @@ import {
 import { Product, getProductById, getProducts, categories } from '../utils/api';
 import { useCart } from '../components/CartContext';
 import { ProductCard } from '../components/ProductCard';
+import { formatCurrency } from '../utils/currency';
 export const ProductDetail = () => {
   const { id } = useParams<{
     id: string;
@@ -191,18 +192,18 @@ export const ProductDetail = () => {
                 {product.isOnSale && product.originalPrice ?
                 <>
                     <span className="text-5xl font-bold text-red-600">
-                      ${product.price}
+                      {formatCurrency(product.price)}
                     </span>
                     <span className="text-2xl text-slate-400 line-through mb-1">
-                      ${product.originalPrice}
+                      {formatCurrency(product.originalPrice)}
                     </span>
                     <span className="text-base font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded mb-1">
-                      Save ${product.originalPrice - product.price}
+                      Save {formatCurrency(product.originalPrice - product.price)}
                     </span>
                   </> :
 
                 <span className="text-4xl font-bold text-slate-900">
-                    ${product.price}
+                    {formatCurrency(product.price)}
                   </span>
                 }
               </div>
@@ -263,8 +264,7 @@ export const ProductDetail = () => {
                 'Added to Cart!' :
 
                 <>
-                    <ShoppingCart size={20} /> Add to Cart — $
-                    {product.price * quantity}
+                    <ShoppingCart size={20} /> Add to Cart — {formatCurrency(product.price * quantity)}
                   </>
                 }
               </button>

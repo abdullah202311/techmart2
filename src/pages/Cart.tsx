@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trash2, Minus, Plus, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '../components/CartContext';
+import { formatCurrency } from '../utils/currency';
 export const Cart = () => {
   const { items, removeFromCart, updateQuantity, cartTotal } = useCart();
   const shippingCost = cartTotal > 100 ? 0 : 15;
@@ -109,10 +110,10 @@ export const Cart = () => {
                             {item.name}
                           </Link>
                           <p className="text-xs text-slate-500 mt-0.5">
-                            {item.selectedColor} · ${item.price} each
+                            {item.selectedColor} · {formatCurrency(item.price)} each
                           </p>
                           <div className="sm:hidden mt-2 font-bold text-slate-900">
-                            ${item.price * item.quantity}
+                            {formatCurrency(item.price * item.quantity)}
                           </div>
                         </div>
                       </div>
@@ -150,7 +151,7 @@ export const Cart = () => {
                       </div>
 
                       <div className="hidden sm:block sm:col-span-2 text-right font-bold text-slate-900">
-                        ${item.price * item.quantity}
+                        {formatCurrency(item.price * item.quantity)}
                       </div>
 
                       <div className="sm:col-span-1 flex justify-end">
@@ -182,30 +183,30 @@ export const Cart = () => {
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
                   <span className="font-medium text-slate-900">
-                    ${cartTotal.toFixed(2)}
+                    {formatCurrency(cartTotal)}
                   </span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Shipping</span>
                   <span className="font-medium text-slate-900">
-                    {shippingCost === 0 ?
-                    <span className="text-green-600">Free</span> :
-
-                    `$${shippingCost.toFixed(2)}`
-                    }
+                    {shippingCost === 0 ? (
+                      <span className="text-green-600">Free</span>
+                    ) : (
+                      formatCurrency(shippingCost)
+                    )}
                   </span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Estimated Tax</span>
                   <span className="font-medium text-slate-900">
-                    ${tax.toFixed(2)}
+                    {formatCurrency(tax)}
                   </span>
                 </div>
               </div>
 
               {shippingCost > 0 &&
               <div className="bg-blue-50 text-blue-700 text-xs font-medium px-3 py-2 rounded-lg mb-4">
-                  Add ${(100 - cartTotal).toFixed(2)} more for free shipping!
+                  Add {formatCurrency(100 - cartTotal)} more for free shipping!
                 </div>
               }
 
@@ -215,7 +216,7 @@ export const Cart = () => {
                     Total
                   </span>
                   <span className="text-xl font-bold text-blue-600">
-                    ${finalTotal.toFixed(2)}
+                    {formatCurrency(finalTotal)}
                   </span>
                 </div>
               </div>

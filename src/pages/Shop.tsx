@@ -311,11 +311,11 @@ export const Shop = () => {
       {/* Price */}
       <FilterSection title="Max Price" section="price">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-xs text-slate-400">$0</span>
+          <span className="text-xs text-slate-400">Rs 0</span>
           <span className="text-sm text-blue-600 font-semibold">
-            ${priceRange}
+            Rs {priceRange}
           </span>
-          <span className="text-xs text-slate-400">$2000</span>
+          <span className="text-xs text-slate-400">Rs 2000</span>
         </div>
         <input
         type="range"
