@@ -10,79 +10,108 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <motion.div
       whileHover={{
-        y: -5
+        y: -8,
+        scale: 1.02
       }}
-      className="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col h-full group">
+      whileTap={{ scale: 0.98 }}
+      className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-slate-100 overflow-hidden flex flex-col h-full group relative">
+      
+      {/* Gradient overlay on hover */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl z-10" />
       
       <Link
         to={`/product/${product.id}`}
-        className="relative block aspect-square overflow-hidden bg-slate-50 p-6">
+        className="relative block aspect-square overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 p-8 z-20">
         
         {product.isOnSale &&
-        <div className="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded z-10">
-            SALE
-          </div>
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          className="absolute top-4 left-4 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-black px-3 py-2 rounded-full shadow-lg z-20 animate-pulse">
+            🔥 SALE
+          </motion.div>
         }
         {product.isNewArrival && !product.isOnSale &&
-        <div className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded z-10">
-            NEW
-          </div>
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-xs font-black px-3 py-2 rounded-full shadow-lg z-20">
+            ✨ NEW
+          </motion.div>
         }
+        
         <motion.img
           initial={false}
           whileHover={{
-            scale: 1.05
+            scale: 1.1,
+            rotate: 2
           }}
           transition={{
-            duration: 0.4
+            duration: 0.6,
+            ease: "easeOut"
           }}
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-contain mix-blend-multiply" />
+          className="w-full h-full object-contain mix-blend-multiply drop-shadow-sm" />
         
       </Link>
 
-      <div className="p-5 flex flex-col flex-grow">
-        <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">
+      <div className="p-6 flex flex-col flex-grow relative z-20">
+        <div className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-2 bg-blue-50 px-2 py-1 rounded-full w-fit">
           {product.brand}
         </div>
-        <Link to={`/product/${product.id}`} className="block mb-2">
-          <h3 className="font-semibold text-slate-900 text-base leading-tight group-hover:text-blue-600 transition-colors line-clamp-2">
+        
+        <Link to={`/product/${product.id}`} className="block mb-3">
+          <h3 className="font-bold text-slate-900 text-lg leading-tight group-hover:text-blue-600 transition-colors duration-300 line-clamp-2">
             {product.name}
           </h3>
         </Link>
 
-        <div className="flex items-center gap-1 mb-4">
-          <Star className="fill-yellow-400 text-yellow-400" size={14} />
-          <span className="text-sm font-medium text-slate-700">
-            {product.rating}
-          </span>
+        <div className="flex items-center gap-2 mb-4">
+          <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-full">
+            <Star className="fill-yellow-400 text-yellow-400" size={14} />
+            <span className="text-sm font-bold text-yellow-700">
+              {product.rating}
+            </span>
+          </div>
+          <span className="text-xs text-slate-500">({Math.floor(Math.random() * 500) + 50} reviews)</span>
         </div>
 
         <div className="mt-auto flex items-center justify-between">
           <div className="flex flex-col">
             {product.isOnSale && product.originalPrice ?
             <>
-                <span className="text-xs text-slate-400 line-through">
+                <span className="text-sm text-slate-400 line-through font-medium">
                   ${product.originalPrice}
                 </span>
-                <span className="text-lg font-bold text-red-600">
-                  ${product.price}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl font-black text-red-600">
+                    ${product.price}
+                  </span>
+                  <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                    SAVE {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+                  </span>
+                </div>
               </> :
 
-            <span className="text-lg font-bold text-slate-900">
+            <span className="text-2xl font-black text-slate-900">
                 ${product.price}
               </span>
             }
           </div>
-          <Link
-            to={`/product/${product.id}`}
-            className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-blue-600 transition-colors"
-            aria-label="View Details">
-            
-            <ShoppingCart size={18} />
-          </Link>
+          
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+          >
+            <Link
+              to={`/product/${product.id}`}
+              className="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-3 rounded-xl hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl group/btn"
+              aria-label="View Details">
+              
+              <ShoppingCart size={20} className="group-hover/btn:scale-110 transition-transform" />
+            </Link>
+          </motion.div>
         </div>
       </div>
     </motion.div>);

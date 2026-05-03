@@ -4,60 +4,88 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 export const HeroBanner = () => {
   return (
-    <div className="relative bg-slate-900 overflow-hidden">
+    <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 overflow-hidden min-h-screen flex items-center">
       <div className="absolute inset-0">
         <img
           src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1600&q=80"
           alt="Tech background"
-          className="w-full h-full object-cover opacity-20" />
+          className="w-full h-full object-cover opacity-30" />
         
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-blue-900/80 to-indigo-900/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-        <div className="md:w-2/3 lg:w-1/2">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-1/2 -left-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute -bottom-40 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-500" />
+      </div>
+
+      <div className="relative w-full px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+        <div className="max-w-4xl mx-auto text-center lg:text-left lg:mx-0">
           <motion.div
             initial={{
               opacity: 0,
-              y: 20
+              y: 30
             }}
             animate={{
               opacity: 1,
               y: 0
             }}
             transition={{
-              duration: 0.6
+              duration: 0.8,
+              ease: "easeOut"
             }}>
             
-            <span className="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-400 text-sm font-semibold mb-6 border border-blue-500/30">
-              Phones · Accessories · Gadgets
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+            <motion.span
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+              className="inline-block py-2 px-4 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-300 text-sm font-semibold mb-8 border border-blue-400/30 backdrop-blur-sm">
+              🚀 Premium Mobile Technology Store
+            </motion.span>
+            
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight mb-8 leading-tight">
               Everything Mobile, <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 animate-pulse">
                 One Destination
               </span>
-            </h1>
-            <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-xl">
-              From flagship smartphones to cases, chargers, headphones, and
-              repair tools — discover thousands of products with unbeatable
-              deals.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            </motion.h1>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="text-xl text-slate-300 mb-12 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Discover the latest smartphones, premium accessories, cutting-edge gadgets, and expert repair services. 
+              <span className="text-cyan-400 font-semibold">Unbeatable quality</span> meets <span className="text-purple-400 font-semibold">amazing prices</span>.
+            </motion.p>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
               <Link
                 to="/shop"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/30">
+                className="group inline-flex items-center justify-center px-10 py-5 text-lg font-bold rounded-2xl text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-2xl shadow-blue-600/30 hover:shadow-blue-700/40 transform hover:scale-105">
                 
-                Shop Now
-                <ArrowRight className="ml-2" size={20} />
+                <span>Shop Now</span>
+                <ArrowRight className="ml-3 group-hover:translate-x-1 transition-transform" size={24} />
               </Link>
+              
               <Link
                 to="/shop?filter=deals"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-lg text-white bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700">
+                className="group inline-flex items-center justify-center px-10 py-5 text-lg font-bold rounded-2xl text-white bg-white/10 hover:bg-white/20 transition-all duration-300 border-2 border-white/30 backdrop-blur-sm hover:border-white/50 transform hover:scale-105">
                 
-                View Hot Deals
+                <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Hot Deals 🔥</span>
               </Link>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
