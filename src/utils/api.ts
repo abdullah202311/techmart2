@@ -19,6 +19,7 @@ export interface Category {
   name: string;
   slug: string;
   icon: string; // lucide icon name
+  image: string; // category image URL
   subcategories: {name: string;slug: string;}[];
 }
 
@@ -27,6 +28,7 @@ export const categories: Category[] = [
   name: 'Smartphones',
   slug: 'smartphones',
   icon: 'Smartphone',
+  image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Android', slug: 'android' },
   { name: 'iOS', slug: 'ios' },
@@ -37,6 +39,7 @@ export const categories: Category[] = [
   name: 'Cases & Covers',
   slug: 'cases-covers',
   icon: 'Shield',
+  image: 'https://images.unsplash.com/photo-1601593346740-925612772716?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'iPhone Cases', slug: 'iphone-cases' },
   { name: 'Samsung Cases', slug: 'samsung-cases' },
@@ -47,6 +50,7 @@ export const categories: Category[] = [
   name: 'Screen Protectors',
   slug: 'screen-protectors',
   icon: 'Layers',
+  image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Tempered Glass', slug: 'tempered-glass' },
   { name: 'Film Protectors', slug: 'film-protectors' }]
@@ -56,6 +60,7 @@ export const categories: Category[] = [
   name: 'Chargers & Power',
   slug: 'chargers-power',
   icon: 'Zap',
+  image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Wall Chargers', slug: 'wall-chargers' },
   { name: 'Wireless Chargers', slug: 'wireless-chargers' },
@@ -67,6 +72,7 @@ export const categories: Category[] = [
   name: 'Headphones & Audio',
   slug: 'headphones-audio',
   icon: 'Headphones',
+  image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Wireless Earbuds', slug: 'wireless-earbuds' },
   { name: 'Over-Ear Headphones', slug: 'over-ear' },
@@ -77,6 +83,7 @@ export const categories: Category[] = [
   name: 'Tablets & Wearables',
   slug: 'tablets-wearables',
   icon: 'Tablet',
+  image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Tablets', slug: 'tablets' },
   { name: 'Smartwatches', slug: 'smartwatches' },
@@ -87,6 +94,7 @@ export const categories: Category[] = [
   name: 'Spare Parts & Repair',
   slug: 'spare-parts',
   icon: 'Wrench',
+  image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Screens & Displays', slug: 'screens-displays' },
   { name: 'Batteries', slug: 'batteries' },
@@ -97,6 +105,7 @@ export const categories: Category[] = [
   name: 'Mobile Gadgets',
   slug: 'mobile-gadgets',
   icon: 'Aperture',
+  image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop',
   subcategories: [
   { name: 'Phone Holders & Stands', slug: 'holders-stands' },
   { name: 'Selfie Sticks & Stabilizers', slug: 'selfie-stabilizers' },
