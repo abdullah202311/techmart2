@@ -855,53 +855,144 @@ const products: Product[] = [
 
 
 // ===== API Functions =====
-// Replace these with fetch() calls to your PHP/MySQL backend
+// These functions use the PHP/MySQL backend when available and fall back to mock data.
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const buildUrl = (
+  path: string,
+  params?: Record<string, string | number | boolean>
+) => {
+  const url = new URL(`${API_BASE}/${path}`, window.location.origin);
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        url.searchParams.set(key, String(value));
+      }
+    });
+  }
+  return url.toString();
+};
+
+const fetchJson = async <T>(path: string, params?: Record<string, string | number | boolean>): Promise<T> => {
+  const url = buildUrl(path, params);
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+  }
+  return response.json();
+};
+
 export const getProducts = async (): Promise<Product[]> => {
-  await delay(300);
-  return products;
+  try {
+    return await fetchJson<Product[]>('api.php', { resource: 'products' });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock products.', error);
+    await delay(300);
+    return products;
+  }
 };
 
 export const getProductById = async (
-id: string)
-: Promise<Product | undefined> => {
-  await delay(200);
-  return products.find((p) => p.id === id);
+  id: string
+): Promise<Product | undefined> => {
+  try {
+    return await fetchJson<Product>('api.php', {
+      resource: 'product',
+      id,
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock product by id.', error);
+    await delay(200);
+    return products.find((p) => p.id === id);
+  }
 };
 
 export const getProductsByCategory = async (
-categorySlug: string)
-: Promise<Product[]> => {
-  await delay(300);
-  return products.filter((p) => p.category === categorySlug);
+  categorySlug: string
+): Promise<Product[]> => {
+  try {
+    return await fetchJson<Product[]>('api.php', {
+      resource: 'products',
+      category: categorySlug,
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock category products.', error);
+    await delay(300);
+    return products.filter((p) => p.category === categorySlug);
+  }
 };
 
 export const getProductsBySubcategory = async (
-subcategorySlug: string)
-: Promise<Product[]> => {
-  await delay(300);
-  return products.filter((p) => p.subcategory === subcategorySlug);
+  subcategorySlug: string
+): Promise<Product[]> => {
+  try {
+    return await fetchJson<Product[]>('api.php', {
+      resource: 'products',
+      subcategory: subcategorySlug,
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock subcategory products.', error);
+    await delay(300);
+    return products.filter((p) => p.subcategory === subcategorySlug);
+  }
 };
 
 export const getFeaturedProducts = async (): Promise<Product[]> => {
-  await delay(300);
-  return products.filter((p) => p.rating >= 4.7).slice(0, 4);
+  try {
+    return await fetchJson<Product[]>('api.php', {
+      resource: 'products',
+      filter: 'featured',
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock featured products.', error);
+    await delay(300);
+    return products.filter((p) => p.rating >= 4.7).slice(0, 4);
+  }
 };
 
 export const getNewArrivals = async (): Promise<Product[]> => {
-  await delay(300);
-  return products.filter((p) => p.isNewArrival).slice(0, 8);
+  try {
+    return await fetchJson<Product[]>('api.php', {
+      resource: 'products',
+      filter: 'new',
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock new arrivals.', error);
+    await delay(300);
+    return products.filter((p) => p.isNewArrival).slice(0, 8);
+  }
 };
 
 export const getDeals = async (): Promise<Product[]> => {
-  await delay(300);
-  return products.filter((p) => p.isOnSale);
+  try {
+    return await fetchJson<Product[]>('api.php', {
+      resource: 'products',
+      filter: 'deals',
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock deals.', error);
+    await delay(300);
+    return products.filter((p) => p.isOnSale);
+  }
 };
 
 export const getBrands = (): string[] => {
   return [...new Set(products.map((p) => p.brand))].sort();
+};
+
+export const getCategories = async (): Promise<Category[]> => {
+  try {
+    return await fetchJson<Category[]>('api.php', {
+      resource: 'categories',
+    });
+  } catch (error) {
+    console.warn('Backend unavailable, using mock categories.', error);
+    await delay(200);
+    return categories;
+  }
 };
 
 // Legacy aliases for backward compatibility

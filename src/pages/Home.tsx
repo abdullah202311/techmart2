@@ -56,7 +56,7 @@ export const Home = () => {
     {
       icon: <Truck size={32} />,
       title: 'Free Shipping',
-      desc: 'On orders over Rs 100'
+      desc: 'On orders over Rs 150,000'
     },
     {
       icon: <ShieldCheck size={32} />,

@@ -3,7 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, Filter, X, ChevronDown } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
-import { Product, getProducts, categories, getBrands } from '../utils/api';
+import { Product, getProducts, categories } from '../utils/api';
 export const Shop = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
@@ -13,6 +13,7 @@ export const Shop = () => {
   const initialFilter = queryParams.get('filter'); // 'new' or 'deals'
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [allBrands, setAllBrands] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -40,7 +41,6 @@ export const Shop = () => {
       price: true,
       special: true
     });
-  const allBrands = getBrands();
   // Sync URL params on navigation
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -57,6 +57,7 @@ export const Shop = () => {
     const fetchProducts = async () => {
       const data = await getProducts();
       setAllProducts(data);
+      setAllBrands([...new Set(data.map((product) => product.brand))].sort());
       setIsLoading(false);
     };
     fetchProducts();
