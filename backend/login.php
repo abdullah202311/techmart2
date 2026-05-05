@@ -22,8 +22,8 @@ function redirect(string $url)
 }
 
 if ($loggedIn) {
-    // User is already logged in, show the login page anyway
-    // They can choose to log out or stay logged in
+    // Always show login form, even if already logged in
+    // User can login again if they want
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -67,29 +67,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <div class="login-box">
-        <h1>Admin Access</h1>
+        <h1>Admin Login</h1>
         <?php if ($loginError): ?>
             <div class="alert alert-error"><?php echo htmlspecialchars($loginError); ?></div>
         <?php endif; ?>
-
-        <?php if ($loggedIn): ?>
-            <div class="alert alert-success">You are already logged in as admin.</div>
-            <a href="admin.php" style="text-decoration: none;"><button type="button">Go to Admin Panel</button></a>
-            <form method="POST">
-                <input type="hidden" name="action" value="logout" />
-                <button type="submit" class="btn-secondary">Logout</button>
-            </form>
-            <p class="hint">You can logout or go directly to the admin panel.</p>
-        <?php else: ?>
-            <form method="POST">
-                <label for="username">Username</label>
-                <input id="username" name="username" autocomplete="username" required />
-                <label for="password">Password</label>
-                <input id="password" name="password" type="password" autocomplete="current-password" required />
-                <button type="submit">Sign In</button>
-            </form>
-            <p class="hint">Login with the given credentials.</p>
-        <?php endif; ?>
+        <form method="POST">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button type="submit">Sign In</button>
+        </form>
+        <p class="hint">Login with the given credentials.</p>
     </div>
 </body>
 </html>
