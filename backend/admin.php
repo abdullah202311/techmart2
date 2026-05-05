@@ -6,9 +6,55 @@ $loggedIn = !empty($_SESSION['admin_logged_in']);
 $message = '';
 $error = false;
 
+// Create uploads directory if it doesn't exist
+$uploadDir = __DIR__ . '/uploads/';
+if (!is_dir($uploadDir)) {
+    mkdir($uploadDir, 0755, true);
+}
+
 function safeText($value)
 {
     return trim((string)$value);
+}
+
+function handleImageUpload($fileInputName)
+{
+    global $uploadDir;
+
+    if (!isset($_FILES[$fileInputName]) || $_FILES[$fileInputName]['error'] === UPLOAD_ERR_NO_FILE) {
+        return null; // No file uploaded
+    }
+
+    $file = $_FILES[$fileInputName];
+
+    // Check for upload errors
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        throw new Exception('File upload error: ' . $file['error']);
+    }
+
+    // Validate file type
+    $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (!in_array($file['type'], $allowedTypes)) {
+        throw new Exception('Invalid file type. Only JPG, PNG, GIF, and WebP are allowed.');
+    }
+
+    // Validate file size (max 5MB)
+    if ($file['size'] > 5 * 1024 * 1024) {
+        throw new Exception('File too large. Maximum size is 5MB.');
+    }
+
+    // Generate unique filename
+    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $filename = uniqid('product_', true) . '.' . $extension;
+    $filepath = $uploadDir . $filename;
+
+    // Move uploaded file
+    if (!move_uploaded_file($file['tmp_name'], $filepath)) {
+        throw new Exception('Failed to save uploaded file.');
+    }
+
+    // Return relative path for database storage
+    return 'uploads/' . $filename;
 }
 
 function redirect(string $url)
@@ -146,7 +192,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $brand = safeText($_POST['brand'] ?? '');
             $price = (float)($_POST['price'] ?? 0);
             $originalPrice = $_POST['original_price'] !== '' ? (float)$_POST['original_price'] : null;
-            $image = safeText($_POST['image'] ?? '');
+
+            // Handle image upload or URL
+            $uploadedImagePath = handleImageUpload('product_image_file');
+            $imageUrl = safeText($_POST['image'] ?? '');
+            $image = $uploadedImagePath ?: $imageUrl;
+
             $rating = min(max((float)($_POST['rating'] ?? 4.5), 0), 5);
             $categorySlug = safeText($_POST['category'] ?? '');
             $subcategorySlug = safeText($_POST['subcategory'] ?? '');
@@ -158,6 +209,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (!$name || !$brand || !$price || !$categorySlug || !$subcategorySlug) {
                 throw new Exception('Product name, brand, price, category, and subcategory are required.');
+            }
+
+            if (!$image) {
+                throw new Exception('Product image is required. Please upload a file or provide an image URL.');
             }
 
             if ($productId > 0) {
@@ -326,7 +381,7 @@ function renderOption($value, $label, $selected)
 
         <section class="card card-full">
             <h2>Add / Update Product</h2>
-            <form method="POST">
+            <form method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="action" value="add_product" />
                 <label for="product-id">Product ID (leave blank to add new)</label>
                 <input id="product-id" name="product_id" type="number" placeholder="Existing ID for update" />
@@ -344,8 +399,16 @@ function renderOption($value, $label, $selected)
                         <input id="product-original-price" name="original_price" type="number" step="0.01" placeholder="Optional" />
                     </div>
                 </div>
-                <label for="product-image">Image URL</label>
-                <input id="product-image" name="image" required placeholder="https://..." />
+                <div style="margin-bottom: 14px;">
+                    <label for="product-image-file">Upload Image File</label>
+                    <input id="product-image-file" name="product_image_file" type="file" accept="image/*" style="margin-bottom: 8px;" />
+                    <small style="color: #6b7280; font-size: 0.85rem;">Supported formats: JPG, PNG, GIF, WebP (max 5MB)</small>
+                </div>
+                <div style="margin-bottom: 14px;">
+                    <label for="product-image">Or Image URL</label>
+                    <input id="product-image" name="image" placeholder="https://... (leave blank if uploading file)" />
+                    <small style="color: #6b7280; font-size: 0.85rem;">Use either file upload above OR URL, not both</small>
+                </div>
                 <label for="product-rating">Rating</label>
                 <input id="product-rating" name="rating" type="number" step="0.1" min="0" max="5" value="4.5" required />
                 <div style="display:grid;grid-template-columns:1fr 1fr; gap:14px;">
@@ -449,5 +512,27 @@ function renderOption($value, $label, $selected)
         </section>
     </div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('product-image-file');
+    const urlInput = document.getElementById('product-image');
+
+    function toggleImageInputs() {
+        const hasFile = fileInput.files && fileInput.files.length > 0;
+        urlInput.required = !hasFile;
+        urlInput.disabled = hasFile;
+
+        if (hasFile) {
+            urlInput.value = '';
+            urlInput.style.opacity = '0.5';
+        } else {
+            urlInput.style.opacity = '1';
+        }
+    }
+
+    fileInput.addEventListener('change', toggleImageInputs);
+    toggleImageInputs(); // Initial check
+});
+</script>
 </body>
 </html>

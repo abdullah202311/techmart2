@@ -23,12 +23,16 @@ function errorResponse($message, $status = 400)
 }
 
 try {
-    $pdo = new PDO(
-        "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
-        $dbUser,
-        $dbPassword,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
+    if ($dbType === 'sqlite') {
+        $pdo = new PDO('sqlite:' . __DIR__ . '/techmart.db');
+    } else {
+        $pdo = new PDO(
+            "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
+            $dbUser,
+            $dbPassword,
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
+    }
 } catch (PDOException $exception) {
     errorResponse('Database connection failed: ' . $exception->getMessage(), 500);
 }
@@ -39,6 +43,18 @@ function parseJsonField($value)
 {
     $decoded = json_decode($value, true);
     return $decoded === null ? [] : $decoded;
+}
+
+function getFullImageUrl($imagePath)
+{
+    // If it's already a full URL (starts with http), return as-is
+    if (strpos($imagePath, 'http') === 0) {
+        return $imagePath;
+    }
+
+    // For relative paths, construct full URL
+    $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['REQUEST_URI']);
+    return $baseUrl . '/' . $imagePath;
 }
 
 switch ($resource) {
@@ -95,7 +111,7 @@ switch ($resource) {
                 'brand' => $row['brand'],
                 'price' => (float)$row['price'],
                 'originalPrice' => $row['original_price'] !== null ? (float)$row['original_price'] : null,
-                'image' => $row['image'],
+                'image' => getFullImageUrl($row['image']),
                 'rating' => (float)$row['rating'],
                 'specs' => parseJsonField($row['specs_json']),
                 'colors' => parseJsonField($row['colors_json']),
@@ -129,7 +145,7 @@ switch ($resource) {
             'brand' => $row['brand'],
             'price' => (float)$row['price'],
             'originalPrice' => $row['original_price'] !== null ? (float)$row['original_price'] : null,
-            'image' => $row['image'],
+            'image' => getFullImageUrl($row['image']),
             'rating' => (float)$row['rating'],
             'specs' => parseJsonField($row['specs_json']),
             'colors' => parseJsonField($row['colors_json']),
