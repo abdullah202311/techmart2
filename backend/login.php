@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input id="password" name="password" type="password" autocomplete="current-password" required />
             <button type="submit">Sign In</button>
         </form>
-        <p class="hint">Use the admin credentials defined in <code>backend/config.php</code>.</p>
+        <p class="hint">Login with the given credentials</code>.</p>
     </div>
 </body>
 </html>
