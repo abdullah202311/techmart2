@@ -31,12 +31,49 @@ if (!$loggedIn) {
 }
 
 try {
-    $pdo = new PDO(
-        "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
-        $dbUser,
-        $dbPassword,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
+    if ($dbType === 'sqlite') {
+        $pdo = new PDO('sqlite:' . __DIR__ . '/techmart.db');
+        // Create tables if they don't exist
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS categories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                slug TEXT NOT NULL UNIQUE,
+                icon TEXT DEFAULT 'Smartphone',
+                image TEXT DEFAULT ''
+            );
+            CREATE TABLE IF NOT EXISTS subcategories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                category_id INTEGER NOT NULL,
+                name TEXT NOT NULL,
+                slug TEXT NOT NULL,
+                FOREIGN KEY (category_id) REFERENCES categories(id)
+            );
+            CREATE TABLE IF NOT EXISTS products (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                brand TEXT NOT NULL,
+                price REAL NOT NULL,
+                original_price REAL,
+                image TEXT DEFAULT '',
+                rating REAL DEFAULT 4.5,
+                specs_json TEXT DEFAULT '[]',
+                colors_json TEXT DEFAULT '[]',
+                category_slug TEXT NOT NULL,
+                subcategory_slug TEXT NOT NULL,
+                is_on_sale INTEGER DEFAULT 0,
+                is_new_arrival INTEGER DEFAULT 0,
+                description TEXT DEFAULT ''
+            );
+        ");
+    } else {
+        $pdo = new PDO(
+            "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
+            $dbUser,
+            $dbPassword,
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
+    }
 } catch (PDOException $exception) {
     die('Database connection failed: ' . htmlspecialchars($exception->getMessage()));
 }
