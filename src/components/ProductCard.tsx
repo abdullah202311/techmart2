@@ -102,15 +102,17 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           </div>
           
           <motion.div
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex-1 ml-3"
           >
             <Link
               to={`/product/${product.id}`}
-              className="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-3 rounded-xl hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl group/btn"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-3 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl font-bold text-sm w-full"
               aria-label="View Details">
               
-              <ShoppingCart size={20} className="group-hover/btn:scale-110 transition-transform" />
+              <ShoppingCart size={18} />
+              <span>View</span>
             </Link>
           </motion.div>
         </div>

@@ -429,7 +429,10 @@ function renderOption($value, $label, $selected)
                 <textarea id="product-description" name="description" required></textarea>
                 <label><input type="checkbox" name="is_on_sale" /> On Sale</label>
                 <label><input type="checkbox" name="is_new_arrival" /> New Arrival</label>
-                <button type="submit" class="btn-primary">Save Product</button>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                    <button type="submit" class="btn-primary">Save Product</button>
+                    <button type="button" class="btn-primary" onclick="resetForm()" style="background:#6b7280;">Clear Form</button>
+                </div>
             </form>
         </section>
 
@@ -499,6 +502,7 @@ function renderOption($value, $label, $selected)
                             <td><?php echo htmlspecialchars($product['subcategory_slug']); ?></td>
                             <td><?php echo number_format((float)$product['price'], 2); ?></td>
                             <td>
+                                <button type="button" class="btn-primary" onclick="editProduct(<?php echo htmlspecialchars(json_encode($product)); ?>)" style="background:#059669; margin-right:6px;">Edit</button>
                                 <form method="POST" class="action-form" onsubmit="return confirm('Delete product?');">
                                     <input type="hidden" name="action" value="delete_product" />
                                     <input type="hidden" name="product_id" value="<?php echo (int)$product['id']; ?>" />
@@ -513,6 +517,75 @@ function renderOption($value, $label, $selected)
     </div>
 </div>
 <script>
+// Parse JSON specs back to string format
+function parseSpecsToString(specsJson) {
+    try {
+        const specs = JSON.parse(specsJson || '{}');
+        return Object.entries(specs).map(([k, v]) => `${k}: ${v}`).join('\n');
+    } catch (e) {
+        return '';
+    }
+}
+
+// Parse JSON colors back to string format
+function parseColorsToString(colorsJson) {
+    try {
+        const colors = JSON.parse(colorsJson || '[]');
+        return colors.join(', ');
+    } catch (e) {
+        return '';
+    }
+}
+
+// Edit product - load data into form
+function editProduct(product) {
+    document.getElementById('product-id').value = product.id;
+    document.getElementById('product-name').value = product.name || '';
+    document.getElementById('product-brand').value = product.brand || '';
+    document.getElementById('product-price').value = product.price || '';
+    document.getElementById('product-original-price').value = product.original_price || '';
+    document.getElementById('product-image').value = product.image || '';
+    document.getElementById('product-rating').value = product.rating || 4.5;
+    document.getElementById('product-category').value = product.category_slug || '';
+    document.getElementById('product-subcategory').value = product.subcategory_slug || '';
+    document.getElementById('product-colors').value = parseColorsToString(product.colors_json);
+    document.getElementById('product-specs').value = parseSpecsToString(product.specs_json);
+    document.getElementById('product-description').value = product.description || '';
+    document.querySelector('input[name="is_on_sale"]').checked = product.is_on_sale == 1;
+    document.querySelector('input[name="is_new_arrival"]').checked = product.is_new_arrival == 1;
+
+    // Update button text
+    const submitBtn = document.querySelector('section.card-full button[type="submit"]');
+    submitBtn.textContent = 'Update Product';
+    submitBtn.style.background = '#059669';
+
+    // Scroll to form
+    document.querySelector('section.card-full').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Reset form when adding new product
+function resetForm() {
+    document.getElementById('product-id').value = '';
+    document.getElementById('product-name').value = '';
+    document.getElementById('product-brand').value = '';
+    document.getElementById('product-price').value = '';
+    document.getElementById('product-original-price').value = '';
+    document.getElementById('product-image').value = '';
+    document.getElementById('product-rating').value = 4.5;
+    document.getElementById('product-category').value = '';
+    document.getElementById('product-subcategory').value = '';
+    document.getElementById('product-colors').value = '';
+    document.getElementById('product-specs').value = '';
+    document.getElementById('product-description').value = '';
+    document.querySelector('input[name="is_on_sale"]').checked = false;
+    document.querySelector('input[name="is_new_arrival"]').checked = false;
+
+    // Reset button text
+    const submitBtn = document.querySelector('section.card-full button[type="submit"]');
+    submitBtn.textContent = 'Save Product';
+    submitBtn.style.background = '';
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const fileInput = document.getElementById('product-image-file');
     const urlInput = document.getElementById('product-image');
