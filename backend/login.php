@@ -1,0 +1,74 @@
+<?php
+session_start();
+require_once __DIR__ . '/config.php';
+
+$loggedIn = !empty($_SESSION['admin_logged_in']);
+$loginError = '';
+
+function safeText($value)
+{
+    return trim((string)$value);
+}
+
+function checkAdminCredentials(string $username, string $password, string $adminUser, string $adminPassword): bool
+{
+    return hash_equals((string)$adminUser, $username) && hash_equals((string)$adminPassword, $password);
+}
+
+function redirect(string $url)
+{
+    header('Location: ' . $url);
+    exit;
+}
+
+if ($loggedIn) {
+    redirect('admin.php');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = safeText($_POST['username'] ?? '');
+    $password = safeText($_POST['password'] ?? '');
+
+    if (checkAdminCredentials($username, $password, $adminUser, $adminPassword)) {
+        $_SESSION['admin_logged_in'] = true;
+        redirect('admin.php');
+    }
+
+    $loginError = 'Invalid username or password.';
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Techmart Admin Login</title>
+    <style>
+        body { font-family: Inter, system-ui, sans-serif; background:#f3f4f6; color:#111827; margin:0; display:flex; align-items:center; justify-content:center; min-height:100vh; }
+        .login-box { width:100%; max-width:420px; background:#fff; border:1px solid #e5e7eb; border-radius:20px; padding:32px; box-shadow:0 24px 64px rgba(15,23,42,.08); }
+        h1 { margin:0 0 18px; font-size:28px; }
+        label { display:block; margin-bottom:6px; font-weight:600; }
+        input { width:100%; padding:12px 14px; border:1px solid #d1d5db; border-radius:12px; font:inherit; margin-bottom:18px; }
+        button { width:100%; padding:12px 14px; border:none; border-radius:12px; background:#2563eb; color:#fff; font-weight:700; cursor:pointer; }
+        .alert { padding:12px 14px; border-radius:12px; margin-bottom:18px; }
+        .alert-error { background:#fee2e2; color:#991b1b; }
+        .hint { color:#6b7280; font-size:.95rem; margin-top:8px; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>Admin Login</h1>
+        <?php if ($loginError): ?>
+            <div class="alert alert-error"><?php echo htmlspecialchars($loginError); ?></div>
+        <?php endif; ?>
+        <form method="POST">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button type="submit">Sign In</button>
+        </form>
+        <p class="hint">Use the admin credentials defined in <code>backend/config.php</code>.</p>
+    </div>
+</body>
+</html>
