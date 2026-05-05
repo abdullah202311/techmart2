@@ -12,7 +12,8 @@ import {
   Zap,
   Shield,
   Layers,
-  Aperture } from
+  Aperture,
+  LogIn } from
 'lucide-react';
 import { useCart } from './CartContext';
 import { categories } from '../utils/api';
@@ -171,6 +172,15 @@ export const Navbar = () => {
 
           {/* Cart & Mobile Toggle */}
           <div className="flex items-center gap-3">
+            <a
+              href="http://127.0.0.1:8000/admin.php"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 text-slate-300 hover:text-white transition-colors"
+              title="Admin Login">
+              
+              <LogIn size={24} />
+            </a>
             <Link
               to="/cart"
               className="relative p-2 text-slate-300 hover:text-white transition-colors">
@@ -294,6 +304,15 @@ export const Navbar = () => {
                 
                   View All Products
                 </Link>
+                <a
+                href="http://127.0.0.1:8000/admin.php"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2.5 rounded-md text-lg font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+                
+                  <LogIn size={18} />
+                  Admin Login
+                </a>
               </div>
             </div>
           </motion.div>
