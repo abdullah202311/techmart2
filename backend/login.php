@@ -78,6 +78,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input id="password" name="password" type="password" autocomplete="current-password" required />
             <button type="submit">Sign In</button>
         </form>
+        <a href="http://localhost:5173/" style="display:block; text-decoration:none;">
+            <button type="button" class="btn-secondary">← Back to Home</button>
+        </a>
         <p class="hint">Login with the given credentials.</p>
     </div>
 </body>
