@@ -1,11 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trash2, Minus, Plus, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '../components/CartContext';
 import { formatCurrency } from '../utils/currency';
 export const Cart = () => {
   const { items, removeFromCart, updateQuantity, cartTotal } = useCart();
+  const navigate = useNavigate();
   const shippingCost = cartTotal > 100 ? 0 : 15;
   const tax = cartTotal * 0.08;
   const finalTotal = cartTotal + shippingCost + tax;
@@ -221,7 +222,9 @@ export const Cart = () => {
                 </div>
               </div>
 
-              <button className="w-full py-4 bg-slate-900 text-white font-semibold rounded-lg hover:bg-slate-800 transition-colors">
+              <button
+                onClick={() => navigate('/checkout')}
+                className="w-full py-4 bg-slate-900 text-white font-semibold rounded-lg hover:bg-slate-800 transition-colors">
                 Proceed to Checkout
               </button>
 

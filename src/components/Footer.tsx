@@ -22,7 +22,7 @@ export const Footer = () => {
               
               <Smartphone className="text-blue-500" size={28} />
               <span>
-                Mobi<span className="text-blue-500">Shop</span>
+                Tech<span className="text-blue-500">mart</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed mb-6">
@@ -116,7 +116,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-blue-500 shrink-0" />
-                <span>support@mobishop.com</span>
+                <span>support@techmart.com</span>
               </li>
             </ul>
           </div>
@@ -124,7 +124,7 @@ export const Footer = () => {
 
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
           <p>
-            &copy; {new Date().getFullYear()} MobiShop. All rights reserved.
+            &copy; {new Date().getFullYear()} Techmart. All rights reserved.
           </p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-white transition-colors">
