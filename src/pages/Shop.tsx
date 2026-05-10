@@ -26,7 +26,7 @@ export const Shop = () => {
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>(
     initialSubcategory || ''
   );
-  const [priceRange, setPriceRange] = useState<number>(2000);
+  const [priceRange, setPriceRange] = useState<number>(1000000);
   const [sortBy, setSortBy] = useState('featured');
   const [specialFilter, setSpecialFilter] = useState<string>(
     initialFilter || ''
@@ -135,7 +135,7 @@ export const Shop = () => {
     setSelectedBrands([]);
     setSelectedCategory('');
     setSelectedSubcategory('');
-    setPriceRange(2000);
+    setPriceRange(1000000);
     setSearchQuery('');
     setSortBy('featured');
     setSpecialFilter('');
@@ -144,7 +144,7 @@ export const Shop = () => {
   selectedBrands.length > 0,
   selectedCategory !== '',
   selectedSubcategory !== '',
-  priceRange < 2000,
+  priceRange < 1000000,
   specialFilter !== '',
   searchQuery !== ''].
   filter(Boolean).length;
@@ -314,15 +314,15 @@ export const Shop = () => {
         <div className="flex justify-between items-center mb-2">
           <span className="text-xs text-slate-400">Rs 0</span>
           <span className="text-sm text-blue-600 font-semibold">
-            Rs {priceRange}
+            Rs {priceRange.toLocaleString()}
           </span>
-          <span className="text-xs text-slate-400">Rs 2000</span>
+          <span className="text-xs text-slate-400">Rs 1,000,000</span>
         </div>
         <input
         type="range"
-        min="10"
-        max="2000"
-        step="10"
+        min="0"
+        max="1000000"
+        step="10000"
         value={priceRange}
         onChange={(e) => setPriceRange(Number(e.target.value))}
         className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
