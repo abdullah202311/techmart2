@@ -327,12 +327,41 @@ function renderOption($value, $label, $selected)
 <body>
 <div class="page">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
-        <h1>Techmart Admin Dashboard</h1>
+    <h1>Techmart Admin Dashboard</h1>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+
+        <a href="admin.php"
+           class="btn-primary"
+           style="text-decoration:none;padding:10px 15px;display:inline-block;">
+            Products
+        </a>
+
+        <a href="orders.php"
+           class="btn-primary"
+           style="text-decoration:none;padding:10px 15px;display:inline-block;">
+            Orders
+        </a>
+
+        <a href="sales.php"
+           class="btn-primary"
+           style="text-decoration:none;padding:10px 15px;display:inline-block;">
+            Sales
+        </a>
+
+        <a href="expenses.php"
+           class="btn-primary"
+           style="text-decoration:none;padding:10px 15px;display:inline-block;">
+            Expenses
+        </a>
+
         <form method="POST" style="margin:0;">
             <input type="hidden" name="action" value="logout" />
             <button type="submit" class="btn-danger">Logout</button>
         </form>
+
     </div>
+</div>
     <p class="small">Use this page to manage categories, subcategories, and products in MySQL. Forms create or update records directly.</p>
 
     <?php if ($message): ?>
