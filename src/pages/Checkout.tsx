@@ -35,7 +35,9 @@ export const Checkout = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (
+  e: React.MouseEvent<HTMLButtonElement>
+) => {
   e.preventDefault();
 
   try {
@@ -57,13 +59,11 @@ export const Checkout = () => {
             city: formData.city,
             zip_code: formData.zipCode
           },
-
           subtotal: cartTotal,
           shipping: shippingCost,
           tax: tax,
           total: finalTotal,
-
-          items: items.map(item => ({
+          items: (items || []).map(item => ({
             product_id: item.id,
             product_name: item.name,
             brand: item.brand,
@@ -76,28 +76,25 @@ export const Checkout = () => {
       }
     );
 
-    const data = await response.json();
+    const text = await response.text();
+    console.log("RAW RESPONSE:", text);
+
+    const data = JSON.parse(text);
 
     if (!data.success) {
-      throw new Error(data.message);
+      throw new Error(data.message || "Order failed");
     }
 
     setIsComplete(true);
     clearCart();
 
   } catch (error) {
-
-    console.error(error);
-
-    alert('Failed to place order');
-
+    console.error("Checkout error:", error);
+    alert("Failed to place order");
   } finally {
-
     setIsProcessing(false);
-
   }
 };
-
  
 
   if (isComplete) {
