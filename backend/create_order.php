@@ -1,4 +1,5 @@
 <?php
+
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json");
@@ -22,90 +23,47 @@ try {
     }
 
     $customer = $data['customer'];
-    $items = $data['items'];
+
+    $customerName =
+        $customer['first_name'] . ' ' . $customer['last_name'];
+
+    $customerEmail = $customer['email'];
+
+    $customerAddress =
+        $customer['address'] . ', ' .
+        $customer['city'] . ', ' .
+        $customer['zip_code'];
+
+    $itemsJson = json_encode($data['items']);
 
     $stmt = $pdo->prepare("
         INSERT INTO orders (
-            email,
-            first_name,
-            last_name,
-            address,
-            city,
-            zip_code,
-            subtotal,
-            shipping,
-            tax,
-            total
+            customer_name,
+            customer_email,
+            customer_address,
+            total,
+            items
         )
         VALUES (
-            :email,
-            :first_name,
-            :last_name,
-            :address,
-            :city,
-            :zip_code,
-            :subtotal,
-            :shipping,
-            :tax,
-            :total
+            :customer_name,
+            :customer_email,
+            :customer_address,
+            :total,
+            :items
         )
     ");
 
     $stmt->execute([
-        ':email' => $customer['email'],
-        ':first_name' => $customer['first_name'],
-        ':last_name' => $customer['last_name'],
-        ':address' => $customer['address'],
-        ':city' => $customer['city'],
-        ':zip_code' => $customer['zip_code'],
-        ':subtotal' => $data['subtotal'],
-        ':shipping' => $data['shipping'],
-        ':tax' => $data['tax'],
-        ':total' => $data['total']
+        ':customer_name' => $customerName,
+        ':customer_email' => $customerEmail,
+        ':customer_address' => $customerAddress,
+        ':total' => $data['total'],
+        ':items' => $itemsJson
     ]);
-
-    $orderId = $pdo->lastInsertId();
-
-    $itemStmt = $pdo->prepare("
-        INSERT INTO order_items (
-            order_id,
-            product_id,
-            product_name,
-            brand,
-            color,
-            quantity,
-            price,
-            image
-        )
-        VALUES (
-            :order_id,
-            :product_id,
-            :product_name,
-            :brand,
-            :color,
-            :quantity,
-            :price,
-            :image
-        )
-    ");
-
-    foreach ($items as $item) {
-
-        $itemStmt->execute([
-            ':order_id' => $orderId,
-            ':product_id' => $item['product_id'],
-            ':product_name' => $item['product_name'],
-            ':brand' => $item['brand'],
-            ':color' => $item['color'],
-            ':quantity' => $item['quantity'],
-            ':price' => $item['price'],
-            ':image' => $item['image']
-        ]);
-    }
 
     echo json_encode([
         'success' => true,
-        'order_id' => $orderId
+        'order_id' => $pdo->lastInsertId()
     ]);
 
 } catch (Exception $e) {
