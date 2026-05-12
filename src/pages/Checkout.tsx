@@ -36,8 +36,65 @@ export const Checkout = () => {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
+
+  try {
     setIsProcessing(true);
+
+    const orderData = {
+      customer: {
+        email: formData.email,
+        first_name: formData.firstName,
+        last_name: formData.lastName,
+        address: formData.address,
+        city: formData.city,
+        zip_code: formData.zipCode
+      },
+
+      payment: {
+        card_name: formData.cardName
+      },
+
+      items: items.map((item) => ({
+        product_id: item.id,
+        product_name: item.name,
+        brand: item.brand,
+        color: item.selectedColor,
+        quantity: item.quantity,
+        price: item.price,
+        image: item.image
+      })),
+
+      subtotal: cartTotal,
+      shipping: shippingCost,
+      tax: tax,
+      total: finalTotal
+    };
+
+    const response = await fetch('http://127.0.0.1/backend/create_order.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(orderData)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Failed to place order');
+    }
+
+    setIsProcessing(false);
+    setIsComplete(true);
+
+    clearCart();
+
+  } catch (error: any) {
+    setIsProcessing(false);
+    alert(error.message);
+  }
+};
 
     // Simulate payment processing
     setTimeout(() => {
