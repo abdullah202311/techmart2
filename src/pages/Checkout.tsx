@@ -85,7 +85,7 @@ export const Checkout = () => {
     }
   };
 
-  // ================= SUCCESS PAGE =================
+  //  SUCCESS PAGE 
   if (isComplete) {
     return (
       <motion.div className="min-h-screen flex items-center justify-center bg-slate-100">
@@ -105,7 +105,7 @@ export const Checkout = () => {
     );
   }
 
-  // ================= EMPTY CART =================
+  //  EMPTY CART 
   if (!items.length) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -119,7 +119,7 @@ export const Checkout = () => {
     );
   }
 
-  // ================= MAIN UI =================
+  //  MAIN UI 
   return (
     <motion.div className="min-h-screen bg-slate-100 py-10">
       <div className="max-w-6xl mx-auto px-4">
@@ -133,28 +133,95 @@ export const Checkout = () => {
         <form onSubmit={handleSubmit} className="grid lg:grid-cols-2 gap-10">
 
           {/* LEFT FORM */}
-          <div className="bg-white p-8 rounded-2xl shadow space-y-5">
+          <div className="bg-white p-10 rounded-3xl shadow-xl space-y-6">
 
-            <h2 className="text-2xl font-bold">Billing Details</h2>
+  <h2 className="text-3xl font-bold text-slate-900">
+    Billing Details
+  </h2>
 
-            <input className="input" name="email" placeholder="Email" onChange={handleInputChange} />
-            <input className="input" name="firstName" placeholder="First Name" onChange={handleInputChange} />
-            <input className="input" name="lastName" placeholder="Last Name" onChange={handleInputChange} />
-            <input className="input" name="address" placeholder="Address" onChange={handleInputChange} />
-            <input className="input" name="city" placeholder="City" onChange={handleInputChange} />
-            <input className="input" name="zipCode" placeholder="ZIP Code" onChange={handleInputChange} />
+  <div className="grid grid-cols-2 gap-5">
+    <input
+      className="checkout-input col-span-2"
+      name="email"
+      placeholder="Email Address"
+      onChange={handleInputChange}
+    />
 
-            <h2 className="text-2xl font-bold pt-4">Payment</h2>
+    <input
+      className="checkout-input"
+      name="firstName"
+      placeholder="First Name"
+      onChange={handleInputChange}
+    />
 
-            <input className="input" name="cardName" placeholder="Card Name" onChange={handleInputChange} />
-            <input className="input" name="cardNumber" placeholder="Card Number" onChange={handleInputChange} />
+    <input
+      className="checkout-input"
+      name="lastName"
+      placeholder="Last Name"
+      onChange={handleInputChange}
+    />
 
-            <div className="grid grid-cols-2 gap-4">
-              <input className="input" name="expiryDate" placeholder="MM/YY" onChange={handleInputChange} />
-              <input className="input" name="cvv" placeholder="CVV" onChange={handleInputChange} />
-            </div>
+    <input
+      className="checkout-input col-span-2"
+      name="address"
+      placeholder="Street Address"
+      onChange={handleInputChange}
+    />
 
-          </div>
+    <input
+      className="checkout-input"
+      name="city"
+      placeholder="City"
+      onChange={handleInputChange}
+    />
+
+    <input
+      className="checkout-input"
+      name="zipCode"
+      placeholder="ZIP Code"
+      onChange={handleInputChange}
+    />
+  </div>
+
+  <h2 className="text-3xl font-bold text-slate-900 pt-4">
+    Payment
+  </h2>
+
+  <div className="space-y-5">
+
+    <input
+      className="checkout-input"
+      name="cardName"
+      placeholder="Cardholder Name"
+      onChange={handleInputChange}
+    />
+
+    <input
+      className="checkout-input"
+      name="cardNumber"
+      placeholder="1234 5678 9012 3456"
+      onChange={handleInputChange}
+    />
+
+    <div className="grid grid-cols-2 gap-5">
+      <input
+        className="checkout-input"
+        name="expiryDate"
+        placeholder="MM/YY"
+        onChange={handleInputChange}
+      />
+
+      <input
+        className="checkout-input"
+        name="cvv"
+        placeholder="CVV"
+        onChange={handleInputChange}
+      />
+    </div>
+
+  </div>
+
+</div>
 
           {/* RIGHT SUMMARY */}
           <div className="bg-white p-8 rounded-2xl shadow">
