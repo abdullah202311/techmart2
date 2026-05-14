@@ -2,7 +2,13 @@
 
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Headers: Content-Type");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Content-Type: application/json");
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit();
+}
 
 require_once 'config.php';
 
@@ -23,15 +29,8 @@ try {
     }
 
     $customer = $data['customer'];
-    $items = $data['items'];
 
-    if (!$customer || !$items) {
-        throw new Exception("Missing customer or items");
-    }
-
-    // =========================
-    // INSERT INTO ORDERS
-    // =========================
+    // INSERT ORDER
     $stmt = $pdo->prepare("
         INSERT INTO orders (
             email,
@@ -74,33 +73,32 @@ try {
 
     $orderId = $pdo->lastInsertId();
 
-    // =========================
     // INSERT ORDER ITEMS
-    // =========================
-    $itemStmt = $pdo->prepare("
-        INSERT INTO order_items (
-            order_id,
-            product_id,
-            product_name,
-            brand,
-            color,
-            quantity,
-            price,
-            image
-        )
-        VALUES (
-            :order_id,
-            :product_id,
-            :product_name,
-            :brand,
-            :color,
-            :quantity,
-            :price,
-            :image
-        )
-    ");
+    foreach ($data['items'] as $item) {
 
-    foreach ($items as $item) {
+        $itemStmt = $pdo->prepare("
+            INSERT INTO order_items (
+                order_id,
+                product_id,
+                product_name,
+                brand,
+                color,
+                quantity,
+                price,
+                image
+            )
+            VALUES (
+                :order_id,
+                :product_id,
+                :product_name,
+                :brand,
+                :color,
+                :quantity,
+                :price,
+                :image
+            )
+        ");
+
         $itemStmt->execute([
             ':order_id' => $orderId,
             ':product_id' => $item['product_id'],
