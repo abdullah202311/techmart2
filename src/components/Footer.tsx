@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
 import {
   Smartphone,
@@ -108,11 +108,11 @@ export const Footer = () => {
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin size={20} className="text-blue-500 shrink-0" />
-                <span>123 Tech Avenue, Silicon Valley, CA 94025</span>
+                <span> 410 Galle Rd, Colombo</span>
               </li>
               <li className="flex items-center gap-3">
                 <PhoneIcon size={20} className="text-blue-500 shrink-0" />
-                <span>+1 (800) 123-4567</span>
+                <span>0777859829  |  0112372672</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-blue-500 shrink-0" />
@@ -124,7 +124,7 @@ export const Footer = () => {
 
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
           <p>
-            &copy; {new Date().getFullYear()} Techmart. All rights reserved.
+            &copy; {new Date().getFullYear()} Developed and designed by coders.lk
           </p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-white transition-colors">
