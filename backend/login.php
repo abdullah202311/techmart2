@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once _DIR_ . '/config.php';
+require_once __DIR__ . '/config.php';
 
 function safeText($value) {
     return trim((string)$value);
