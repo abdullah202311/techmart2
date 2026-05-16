@@ -69,11 +69,12 @@ body {
     <h2>⚙ Admin Panel</h2>
 
     <a href="/backend/products.php">📦 Products</a>
-    <a href="categories.php">📂 Categories</a>
-    <a href="subcategories.php">🗂 Sub Categories</a>
-    <a href="orders.php">🧾 Orders</a>
-    <a href="sales.php">📊 Sales</a>
-    <a href="expenses.php">💰 Expenses</a>
+<a href="/backend/brands.php">🏷 Brands</a>
+<a href="/backend/categories.php">📂 Categories</a>
+<a href="/backend/subcategories.php">🗂 Sub Categories</a>
+<a href="/backend/orders.php">🧾 Orders</a>
+<a href="/backend/sales.php">📊 Sales</a>
+<a href="/backend/expenses.php">💰 Expenses</a>
 
     <hr style="border:1px solid #374151; margin:15px 0;">
 
