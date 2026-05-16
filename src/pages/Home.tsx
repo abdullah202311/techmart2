@@ -541,7 +541,7 @@ export const Home = () => {
               className="border-t border-slate-700 pt-8 text-center"
             >
               <p className="text-slate-400">
-                © 2024 Techmart. All rights reserved. | Made with ❤️ for mobile enthusiasts
+                © 2026 Techmart. All rights reserved. | Made with ❤️ for mobile enthusiasts
               </p>
             </motion.div>
           </div>
