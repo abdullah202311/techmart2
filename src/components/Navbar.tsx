@@ -173,7 +173,7 @@ export const Navbar = () => {
           {/* Cart & Mobile Toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="/login.php"
+              href="/backend/login.php"
               className="p-2 text-slate-300 hover:text-white transition-colors"
               title="Admin Login">
               
