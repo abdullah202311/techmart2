@@ -3,104 +3,154 @@ session_start();
 require_once __DIR__ . '/config.php';
 
 if (empty($_SESSION['admin_logged_in'])) {
-    header("Location: login.php");
+    header('Location: login.php');
     exit;
 }
 
-/* DB */
-$pdo = new PDO(
-    "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
-    $dbUser,
-    $dbPassword,
-    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-);
-
-/* LOGOUT */
-if ($_POST['action'] ?? '' === 'logout') {
-    session_destroy();
-    header("Location: login.php");
-    exit;
+/* DB CONNECT */
+try {
+    $pdo = new PDO(
+        "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
+        $dbUser,
+        $dbPassword,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    );
+} catch (PDOException $e) {
+    die("DB ERROR: " . $e->getMessage());
 }
 
 /* UPDATE STATUS */
-if ($_POST['action'] ?? '' === 'update_order_status') {
+if (($_POST['action'] ?? '') === 'update_status') {
 
     $stmt = $pdo->prepare("UPDATE orders SET status=? WHERE id=?");
     $stmt->execute([
         $_POST['status'],
-        (int)$_POST['order_id']
+        $_POST['order_id']
     ]);
 
-    header("Location: orders.php?updated=1");
+    header("Location: orders.php");
     exit;
 }
 
+/* FETCH ORDERS */
 $orders = $pdo->query("SELECT * FROM orders ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-<title>Orders</title>
+    <title>Orders</title>
 
-<style>
-body{font-family:Arial;background:#f3f4f6;margin:0}
-.container{padding:20px;max-width:1100px;margin:auto}
-.card{background:#fff;padding:20px;border-radius:12px}
-table{width:100%;border-collapse:collapse}
-th,td{padding:10px;border-bottom:1px solid #ddd}
-button{padding:8px 12px;background:#2563eb;color:#fff;border:none;border-radius:6px}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.navbar a{padding:8px 12px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px}
-</style>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f4f6;
+            margin: 0;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        select {
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .Pending { background: #f59e0b; }
+        .Packing { background: #3b82f6; }
+        .Dispatched { background: #8b5cf6; }
+        .Delivered { background: #10b981; }
+    </style>
 </head>
 
 <body>
 
-<?php require_once __DIR__ . '/navbar.php'; ?>
+<?php include __DIR__ . '/sidebar.php'; ?>
 
-<div class="container">
+<div class="main">
+
+<?php include __DIR__ . '/navbar.php'; ?>
 
 <div class="card">
-<h2>Orders</h2>
+    <h2>Orders Management</h2>
 
-<table>
-<tr>
-<th>ID</th>
-<th>Customer</th>
-<th>Total</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
 
-<?php foreach ($orders as $o): ?>
-<tr>
-<td><?= $o['id'] ?></td>
-<td><?= htmlspecialchars($o['customer_name']) ?></td>
-<td><?= number_format($o['total'],2) ?></td>
-<td><?= $o['status'] ?></td>
+        <?php foreach ($orders as $o): ?>
+        <tr>
+            <td>#<?= $o['id'] ?></td>
+            <td><?= htmlspecialchars($o['first_name'] . ' ' . $o['last_name']) ?></td>
+            <td>LKR <?= number_format($o['total'], 2) ?></td>
 
-<td>
-<form method="POST">
-<input type="hidden" name="action" value="update_order_status">
-<input type="hidden" name="order_id" value="<?= $o['id'] ?>">
+            <td>
+                <span class="badge <?= $o['status'] ?>">
+                    <?= $o['status'] ?>
+                </span>
+            </td>
 
-<select name="status">
-<option>Pending</option>
-<option>Shipped</option>
-<option>Delivered</option>
-</select>
+            <td>
+                <form method="POST">
+                    <input type="hidden" name="action" value="update_status">
+                    <input type="hidden" name="order_id" value="<?= $o['id'] ?>">
 
-<button>Update</button>
-</form>
-</td>
+                    <select name="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Packing">Packing</option>
+                        <option value="Dispatched">Dispatched</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
 
-</tr>
-<?php endforeach; ?>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+        <?php endforeach; ?>
 
-</table>
-
+    </table>
 </div>
+
+<?php include __DIR__ . '/footer.php'; ?>
 
 </div>
 
