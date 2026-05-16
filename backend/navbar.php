@@ -1,39 +1,60 @@
 <?php
-// navbar.php
+if (session_status() === PHP_SESSION_NONE) session_start();
+
+if (empty($_SESSION['admin_logged_in'])) {
+    header("Location: login.php");
+    exit;
+}
 ?>
 
-<nav style="
-    background:#111827;
-    padding:16px 24px;
-    border-radius:16px;
-    margin-bottom:24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-    flex-wrap:wrap;
-">
+<style>
+.topbar {
+    height: 60px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    margin-left: 250px; /* aligns with sidebar */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
 
-    <h1 style="color:white; margin:0;">Techmart Admin Dashboard</h1>
+.topbar h1 {
+    font-size: 18px;
+    margin: 0;
+    color: #111827;
+}
 
-    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+.topbar .right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
 
-        <a href="admin.php" style="text-decoration:none;padding:10px 15px;background:#2563eb;color:white;border-radius:8px;font-weight:bold;">Products</a>
+.topbar button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #dc2626;
+    color: white;
+}
+</style>
 
-        <a href="orders.php" style="text-decoration:none;padding:10px 15px;background:#2563eb;color:white;border-radius:8px;font-weight:bold;">Orders</a>
+<div class="topbar">
+    <h1>Techmart Admin Dashboard</h1>
 
-        <a href="sales.php" style="text-decoration:none;padding:10px 15px;background:#2563eb;color:white;border-radius:8px;font-weight:bold;">Sales</a>
+    <div class="right">
+        <span style="color:#6b7280;">Admin</span>
 
-        <a href="expenses.php" style="text-decoration:none;padding:10px 15px;background:#2563eb;color:white;border-radius:8px;font-weight:bold;">Expenses</a>
-
-        <!-- FIX: logout should go to current page -->
-        <form method="POST" style="margin:0;">
-            <input type="hidden" name="action" value="logout">
-            <button type="submit"
-                style="border:none;padding:10px 15px;background:#dc2626;color:white;border-radius:8px;font-weight:bold;cursor:pointer;">
+        <form method="POST" action="login.php" style="margin:0;">
+            <button type="submit" name="logout" value="1">
                 Logout
             </button>
         </form>
-
     </div>
-</nav>
+</div>
