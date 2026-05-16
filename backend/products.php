@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 /* FETCH */
 $categories = $pdo->query("SELECT * FROM categories")->fetchAll(PDO::FETCH_ASSOC);
-
+$brands = $pdo->query("SELECT * FROM brands")->fetchAll(PDO::FETCH_ASSOC);
 $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -121,6 +121,30 @@ $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO
         table td{padding:14px;border-bottom:1px solid #e5e7eb;}
         .product-image{width:60px;height:60px;object-fit:cover;border-radius:8px;}
         label{display:block;margin-bottom:10px;}
+
+        .checkbox-group{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+}
+
+.checkbox-group label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#f8fafc;
+    padding:10px 14px;
+    border-radius:8px;
+    border:1px solid #e5e7eb;
+    cursor:pointer;
+    user-select:none;
+}
+
+.checkbox-group input{
+    width:auto;
+    margin:0;
+}
     </style>
 </head>
 
@@ -145,7 +169,16 @@ $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO
 
                     <input type="text" name="name" placeholder="Product Name" required>
 
-                    <input type="text" name="brand" placeholder="Brand" required>
+                    <select name="brand" required>
+    <option value="">Select Brand</option>
+
+    <?php foreach($brands as $b): ?>
+        <option value="<?= $b['name'] ?>">
+            <?= $b['name'] ?>
+        </option>
+    <?php endforeach; ?>
+
+</select>
 
                     <input type="number" step="0.01" name="price" placeholder="Price" required>
 
@@ -173,6 +206,7 @@ $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO
                     <textarea name="description" placeholder="Description"></textarea>
 
                     <!-- CHECKBOXES -->
+                     <div class ="checkbox-group">
                     <label>
                         <input type="checkbox" name="is_new_arrival" value="1">
                         New Arrival
@@ -187,6 +221,7 @@ $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO
                         <input type="checkbox" name="is_featured" value="1">
                         Featured Product
                     </label>
+                    </div>
 
                     <button type="submit">Save Product</button>
 
