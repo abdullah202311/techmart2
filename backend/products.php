@@ -19,6 +19,15 @@ try {
     die("DB ERROR: " . $e->getMessage());
 }
 
+/* EDIT PRODUCT */
+$editProduct = null;
+
+if (isset($_GET['edit'])) {
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE id=?");
+    $stmt->execute([$_GET['edit']]);
+    $editProduct = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
 /* IMAGE UPLOAD */
 $uploadDir = __DIR__ . "/uploads/";
 
@@ -43,58 +52,92 @@ function uploadImage($input)
     return "uploads/" . $fileName;
 }
 
-/* SAVE PRODUCT */
+/* SAVE / UPDATE PRODUCT */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $image = uploadImage("image_file");
 
-    $stmt = $pdo->prepare("
-        INSERT INTO products
-        (
-            name,
-            brand,
-            price,
-            original_price,
-            image,
-            rating,
-            specs_json,
-            colors_json,
-            category_slug,
-            subcategory_slug,
-            storage,
-            is_on_sale,
-            is_new_arrival,
-            is_featured,
-            description
-        )
-        VALUES
-        (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-    ");
+    if (!$image && !empty($_POST['old_image'])) {
+        $image = $_POST['old_image'];
+    }
 
-    $stmt->execute([
-        $_POST['name'],
-        $_POST['brand'],
-        $_POST['price'],
-        $_POST['original_price'] ?: null,
-        $image,
-        4.5,
-        '{}',
-        '[]',
-        $_POST['category_slug'],
-        '',
-        $_POST['storage'],
-        isset($_POST['is_on_sale']) ? 1 : 0,
-        isset($_POST['is_new_arrival']) ? 1 : 0,
-        isset($_POST['is_featured']) ? 1 : 0,
-        $_POST['description']
-    ]);
+    $isEdit = !empty($_POST['product_id']);
+
+    if ($isEdit) {
+
+        $stmt = $pdo->prepare("
+            UPDATE products SET
+                name=?,
+                brand=?,
+                price=?,
+                original_price=?,
+                image=?,
+                category_slug=?,
+                subcategory_slug=?,
+                storage=?,
+                is_on_sale=?,
+                is_new_arrival=?,
+                is_featured=?,
+                description=?
+            WHERE id=?
+        ");
+
+        $stmt->execute([
+            $_POST['name'],
+            $_POST['brand'],
+            $_POST['price'],
+            $_POST['original_price'] ?: null,
+            $image,
+            $_POST['category_slug'],
+            $_POST['subcategory_slug'] ?? '',
+            $_POST['storage'],
+            isset($_POST['is_on_sale']) ? 1 : 0,
+            isset($_POST['is_new_arrival']) ? 1 : 0,
+            isset($_POST['is_featured']) ? 1 : 0,
+            $_POST['description'],
+            $_POST['product_id']
+        ]);
+
+    } else {
+
+        $stmt = $pdo->prepare("
+            INSERT INTO products
+            (
+                name, brand, price, original_price, image,
+                rating, specs_json, colors_json,
+                category_slug, subcategory_slug,
+                storage, is_on_sale, is_new_arrival,
+                is_featured, description
+            )
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        ");
+
+        $stmt->execute([
+            $_POST['name'],
+            $_POST['brand'],
+            $_POST['price'],
+            $_POST['original_price'] ?: null,
+            $image,
+            4.5,
+            '{}',
+            '[]',
+            $_POST['category_slug'],
+            $_POST['subcategory_slug'] ?? '',
+            $_POST['storage'],
+            isset($_POST['is_on_sale']) ? 1 : 0,
+            isset($_POST['is_new_arrival']) ? 1 : 0,
+            isset($_POST['is_featured']) ? 1 : 0,
+            $_POST['description']
+        ]);
+    }
 
     header("Location: products.php");
     exit;
 }
 
-/* FETCH */
+/* DATA */
 $categories = $pdo->query("SELECT * FROM categories")->fetchAll(PDO::FETCH_ASSOC);
+$subcategories = $pdo->query("SELECT * FROM subcategories")->fetchAll(PDO::FETCH_ASSOC);
 $brands = $pdo->query("SELECT * FROM brands")->fetchAll(PDO::FETCH_ASSOC);
 $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -102,29 +145,47 @@ $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Products</title>
+<title>Products</title>
 
-    <style>
-        *{box-sizing:border-box;}
-        body{margin:0;font-family:Arial;background:#f1f5f9;}
-        .layout{display:flex;min-height:100vh;}
-        .main{flex:1;display:flex;flex-direction:column;}
-        .content{padding:25px;flex:1;}
-        .card{background:#fff;border-radius:14px;padding:25px;margin-bottom:25px;box-shadow:0 2px 10px rgba(0,0,0,0.08);}
-        h2{margin-top:0;margin-bottom:20px;}
-        input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:15px;}
-        textarea{height:120px;}
-        button{background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;}
-        button:hover{background:#1d4ed8;}
-        table{width:100%;border-collapse:collapse;}
-        table th{background:#eff6ff;padding:14px;text-align:left;}
-        table td{padding:14px;border-bottom:1px solid #e5e7eb;}
-        .product-image{width:60px;height:60px;object-fit:cover;border-radius:8px;}
-        label{display:block;margin-bottom:10px;}
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial;background:#f1f5f9;}
 
-        .checkbox-group{
+.layout{display:flex;min-height:100vh;}
+.main{flex:1;display:flex;flex-direction:column;}
+.content{padding:25px;flex:1;}
+
+.card{
+    background:#fff;
+    border-radius:14px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+textarea{height:120px;}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* CHECKBOX GROUP */
+.checkbox-group{
     display:flex;
-    gap:20px;
+    gap:15px;
     flex-wrap:wrap;
     margin-bottom:15px;
 }
@@ -137,147 +198,188 @@ $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll(PDO
     padding:10px 14px;
     border-radius:8px;
     border:1px solid #e5e7eb;
-    cursor:pointer;
-    user-select:none;
 }
 
-.checkbox-group input{
-    width:auto;
-    margin:0;
+/* TABLE FIX  */
+table{
+    width:100%;
+    border-collapse:collapse;
 }
-    </style>
+
+th, td{
+    text-align:left;
+    padding:14px 16px;
+    vertical-align:middle;
+}
+
+th{
+    background:#eff6ff;
+    font-weight:600;
+}
+
+td{
+    border-bottom:1px solid #e5e7eb;
+}
+</style>
 </head>
 
 <body>
 
 <div class="layout">
+<?php require_once __DIR__ . '/sidebar.php'; ?>
 
-    <?php require_once __DIR__ . '/sidebar.php'; ?>
+<div class="main">
+<?php require_once __DIR__ . '/navbar.php'; ?>
 
-    <div class="main">
+<div class="content">
 
-        <?php require_once __DIR__ . '/navbar.php'; ?>
+<div class="card">
+<h2><?= $editProduct ? "Edit Product" : "Add Product" ?></h2>
 
-        <div class="content">
+<form method="POST" enctype="multipart/form-data">
 
-            <!-- ADD PRODUCT -->
-            <div class="card">
+<input type="hidden" name="product_id" value="<?= $editProduct['id'] ?? '' ?>">
+<input type="hidden" name="old_image" value="<?= $editProduct['image'] ?? '' ?>">
 
-                <h2>Add Product</h2>
+<!-- CATEGORY -->
+<select name="category_slug" required>
+<option value="">Select Category</option>
+<?php foreach($categories as $c): ?>
+<option value="<?= $c['slug'] ?>"
+<?= ($editProduct['category_slug'] ?? '') == $c['slug'] ? 'selected' : '' ?>>
+<?= $c['name'] ?>
+</option>
+<?php endforeach; ?>
+</select>
 
-                <form method="POST" enctype="multipart/form-data">
+<!-- SUBCATEGORY -->
+<select name="subcategory_slug">
+    <option value="">Select Sub Category</option>
 
-                    <input type="text" name="name" placeholder="Product Name" required>
-
-                    <select name="brand" required>
-    <option value="">Select Brand</option>
-
-    <?php foreach($brands as $b): ?>
-        <option value="<?= $b['name'] ?>">
-            <?= $b['name'] ?>
+    <?php foreach($subcategories as $s): ?>
+        <option value="<?= $s['slug'] ?>"
+        <?= ($editProduct['subcategory_slug'] ?? '') == $s['slug'] ? 'selected' : '' ?>>
+            <?= $s['name'] ?>
         </option>
     <?php endforeach; ?>
 
 </select>
 
-                    <input type="number" step="0.01" name="price" placeholder="Price" required>
+<!-- BRAND -->
+<select name="brand" required>
+<option value="">Select Brand</option>
+<?php foreach($brands as $b): ?>
+<option value="<?= $b['name'] ?>"
+<?= ($editProduct['brand'] ?? '') == $b['name'] ? 'selected' : '' ?>>
+<?= $b['name'] ?>
+</option>
+<?php endforeach; ?>
+</select>
 
-                    <input type="number" step="0.01" name="original_price" placeholder="Original Price">
+<!-- NAME -->
+<input type="text" name="name" placeholder="Product Name"
+value="<?= $editProduct['name'] ?? '' ?>" required>
 
-                    <select name="category_slug" required>
-                        <option value="">Select Category</option>
-                        <?php foreach($categories as $c): ?>
-                            <option value="<?= $c['slug'] ?>"><?= $c['name'] ?></option>
-                        <?php endforeach; ?>
-                    </select>
+<!-- PRICE -->
+<input type="number" name="price" placeholder="Price"
+value="<?= $editProduct['price'] ?? '' ?>" required>
 
-                    <!-- STORAGE -->
-                    <select name="storage" required>
-                        <option value="">Select Storage</option>
-                        <option value="64GB">64GB</option>
-                        <option value="128GB">128GB</option>
-                        <option value="256GB">256GB</option>
-                        <option value="512GB">512GB</option>
-                        <option value="1TB">1TB</option>
-                    </select>
+<!-- ORIGINAL PRICE -->
+<input type="number" name="original_price" placeholder="Original Price"
+value="<?= $editProduct['original_price'] ?? '' ?>">
 
-                    <input type="file" name="image_file" required>
+<!-- STORAGE -->
+<select name="storage" required>
+<option value="">Select Storage</option>
+<?php
+$storages = ["64GB","128GB","256GB","512GB","1TB"];
+foreach($storages as $s):
+?>
+<option value="<?= $s ?>"
+<?= ($editProduct['storage'] ?? '') == $s ? 'selected' : '' ?>>
+<?= $s ?>
+</option>
+<?php endforeach; ?>
+</select>
 
-                    <textarea name="description" placeholder="Description"></textarea>
+<!-- IMAGE -->
+<input type="file" name="image_file">
 
-                    <!-- CHECKBOXES -->
-                     <div class ="checkbox-group">
-                    <label>
-                        <input type="checkbox" name="is_new_arrival" value="1">
-                        New Arrival
-                    </label>
+<!-- DESCRIPTION -->
+<textarea name="description"><?= $editProduct['description'] ?? '' ?></textarea>
 
-                    <label>
-                        <input type="checkbox" name="is_on_sale" value="1">
-                        Hot Deal / On Sale
-                    </label>
+<!-- CHECKBOXES -->
+<div class="checkbox-group">
 
-                    <label>
-                        <input type="checkbox" name="is_featured" value="1">
-                        Featured Product
-                    </label>
-                    </div>
+<label>
+<input type="checkbox" name="is_new_arrival" value="1"
+<?= !empty($editProduct['is_new_arrival']) ? 'checked' : '' ?>>
+New Arrival
+</label>
 
-                    <button type="submit">Save Product</button>
+<label>
+<input type="checkbox" name="is_on_sale" value="1"
+<?= !empty($editProduct['is_on_sale']) ? 'checked' : '' ?>>
+Hot Deal
+</label>
 
-                </form>
+<label>
+<input type="checkbox" name="is_featured" value="1"
+<?= !empty($editProduct['is_featured']) ? 'checked' : '' ?>>
+Featured
+</label>
 
-            </div>
+</div>
 
-            <!-- PRODUCT LIST -->
-            <div class="card">
+<button type="submit">
+<?= $editProduct ? "Update Product" : "Save Product" ?>
+</button>
 
-                <h2>Product List</h2>
+</form>
+</div>
 
-                <table>
-                    <tr>
-                        <th>ID</th>
-                        <th>Image</th>
-                        <th>Name</th>
-                        <th>Brand</th>
-                        <th>Price</th>
-                        <th>Storage</th>
-                        <th>Category</th>
-                        <th>Flags</th>
-                    </tr>
+<!-- LIST -->
+<div class="card">
+<h2>Product List</h2>
 
-                    <?php foreach($products as $p): ?>
-                    <tr>
-                        <td><?= $p['id'] ?></td>
+<table width="100%">
+<tr>
+<th>ID</th>
+<th>Image</th>
+<th>Name</th>
+<th>Brand</th>
+<th>Price</th>
+<th>Storage</th>
+<th>Flags</th>
+<th>Action</th>
+</tr>
 
-                        <td>
-                            <img src="<?= $p['image'] ?>" class="product-image">
-                        </td>
+<?php foreach($products as $p): ?>
+<tr>
+<td><?= $p['id'] ?></td>
+<td><img src="<?= $p['image'] ?>" width="50"></td>
+<td><?= $p['name'] ?></td>
+<td><?= $p['brand'] ?></td>
+<td><?= $p['price'] ?></td>
+<td><?= $p['storage'] ?></td>
 
-                        <td><?= htmlspecialchars($p['name']) ?></td>
-                        <td><?= htmlspecialchars($p['brand']) ?></td>
-                        <td>$<?= $p['price'] ?></td>
-                        <td><?= $p['storage'] ?></td>
-                        <td><?= $p['category_slug'] ?></td>
+<td>
+<?= $p['is_new_arrival'] ? "🆕 " : "" ?>
+<?= $p['is_on_sale'] ? "🔥 " : "" ?>
+<?= $p['is_featured'] ? "⭐ " : "" ?>
+</td>
 
-                        <td>
-                            <?= $p['is_new_arrival'] ? "🆕 New" : "" ?>
-                            <?= $p['is_on_sale'] ? "🔥 Deal" : "" ?>
-                            <?= $p['is_featured'] ? "⭐ Featured" : "" ?>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
+<td>
+<a href="products.php?edit=<?= $p['id'] ?>">Edit</a>
+</td>
+</tr>
+<?php endforeach; ?>
+</table>
 
-                </table>
+</div>
 
-            </div>
-
-        </div>
-
-        <?php require_once __DIR__ . '/footer.php'; ?>
-
-    </div>
-
+</div>
+</div>
 </div>
 
 </body>
